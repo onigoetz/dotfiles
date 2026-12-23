@@ -1,0 +1,7 @@
+# Global mise configuration, linked to ~/.config/mise/config.toml by install/dotfiles.sh
+# Add tools with `mise use -g <tool>@<version>`, which writes to this file through the symlink.
+# Docs: https://mise.jdx.dev/configuration.html
+
+[tools]
+
+[settings]

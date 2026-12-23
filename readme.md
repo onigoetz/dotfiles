@@ -12,6 +12,10 @@ cd dotfiles/install
 # Install Dotfiles
 ./dotfiles.sh
 
+# Install mise and the global tools from mise/config.toml
+brew install mise
+mise install
+
 # Sane osx default
 ./.osx
 

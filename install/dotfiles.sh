@@ -31,6 +31,9 @@ mirrorfiles() {
 	link "git/gitconfig" ".gitconfig"
 	link "git/gitignore" ".gitignore"
 
+	mkdir -p "${HOME}/.config/mise"
+	link "mise/config.toml" ".config/mise/config.toml"
+
 	echo "Dotfiles update complete!"
 }
 
