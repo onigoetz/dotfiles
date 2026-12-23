@@ -19,6 +19,14 @@ if [ -f /opt/homebrew/bin/brew ]; then
   export HOMEBREW_CASK_OPTS="--appdir=/Applications"
 fi
 
+if [ -f /opt/homebrew/bin/brew ]; then
+  # Homebrew path at the beginning
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+
+  # Homebrew Cask
+  export HOMEBREW_CASK_OPTS="--appdir=/Applications"
+fi
+
 # Java
 #export JAVA6_HOME=$(/usr/libexec/java_home -v 1.6)
 #export JAVA7_HOME=$(/usr/libexec/java_home -v 1.7)
@@ -51,19 +59,25 @@ if [ -d $HOME/.phpenv/bin ]; then
   eval "$(phpenv init -)";
 fi
 
-# Load asdf
-if [ -d $HOME/.asdf/bin ]; then
-  . $HOME/.asdf/asdf.sh
-  . $HOME/.asdf/completions/asdf.bash
-fi
-
 # Load nvm
 if [ -d $HOME/.nvm ]; then
   export NVM_DIR="$HOME/.nvm"
-  [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+  [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+  [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+fi
 
-  [ -s "/usr/local/opt/nvm/nvm.sh" ] && . "/usr/local/opt/nvm/nvm.sh"  # This loads nvm
-  [ -s "/usr/local/opt/nvm/etc/bash_completion" ] && . "/usr/local/opt/nvm/etc/bash_completion"  # This loads nvm bash_completion
+# bun
+if [ -d $HOME/.bun ]; then
+  # bun completions
+  source "$HOME/.bun/_bun"
+
+  export BUN_INSTALL="$HOME/.bun"
+  export PATH="$BUN_INSTALL/bin:$PATH"
+fi
+
+# Load nodenv
+if [ -d $HOME/.nodenv/shims ]; then
+  eval "$(nodenv init -)";
 fi
 
 # Load SSH agent

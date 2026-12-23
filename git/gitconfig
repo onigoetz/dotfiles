@@ -1,6 +1,6 @@
 [user]
 	name = Stéphane Goetz
-	email = onigoetz@onigoetz.ch
+	email = stephane.goetz@onigoetz.ch
 [core]
 	excludesfile = ~/.gitignore
 	#attributesfile = ~/.gitattributes
@@ -58,3 +58,5 @@
 	required = true
 [diff "sopsdiffer"]
 	textconv = sops -d
+[pull]
+	rebase = true
