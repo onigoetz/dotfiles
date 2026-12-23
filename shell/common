@@ -41,22 +41,10 @@ if [ -d $HOME/.composer ]; then
   export PATH="$HOME/.composer/vendor/bin:$PATH"
 fi
 
-# Load rbenv
-if command -v rbenv >/dev/null 2>&1; then
-  export PATH="$HOME/.rbenv/bin:$PATH"
-  eval "$(rbenv init -)";
-fi
-
 # Load jenv
-if [ -d $HOME/.jenv ]; then
+if command -v jenv >/dev/null 2>&1; then
   export PATH="$HOME/.jenv/bin:$PATH"
   eval "$(jenv init -)";
-fi
-
-# Load phpenv
-if [ -d $HOME/.phpenv/bin ]; then
-  export PATH="$HOME/.phpenv/bin:$PATH"
-  eval "$(phpenv init -)";
 fi
 
 # Load nvm
@@ -64,15 +52,6 @@ if [ -d $HOME/.nvm ]; then
   export NVM_DIR="$HOME/.nvm"
   [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
   [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
-fi
-
-# bun
-if [ -d $HOME/.bun ]; then
-  # bun completions
-  source "$HOME/.bun/_bun"
-
-  export BUN_INSTALL="$HOME/.bun"
-  export PATH="$BUN_INSTALL/bin:$PATH"
 fi
 
 # Load nodenv
