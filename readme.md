@@ -26,6 +26,23 @@ mise install
 
 To update later on, just run the sync again.
 
+## Tools (mise)
+
+Language runtimes and global CLI tools (Node, Java, pnpm, …) are managed by [mise](https://mise.jdx.dev).
+The global config lives in `mise/config.toml`, symlinked to `~/.config/mise/config.toml`.
+
+```bash
+# Add or change a tool; this writes to mise/config.toml through the symlink, commit the change
+mise use -g <tool>@<version>
+
+# Install everything listed in the config (e.g. on a new machine)
+mise install
+
+# Upgrade tools within their requested versions, then remove versions no longer used
+mise upgrade
+mise prune
+```
+
 ## Private config
 
 Toss it into a file called `.extra` which you do not commit to this repo and just keep in your `~/`
