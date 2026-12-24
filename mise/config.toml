@@ -3,5 +3,10 @@
 # Docs: https://mise.jdx.dev/configuration.html
 
 [tools]
+node = "24"
+"npm:ccstatusline" = "latest"
+"npm:pnpm" = "latest"
+"npm:yarn" = "latest"
 
 [settings]
+idiomatic_version_file_enable_tools = ["node"]
