@@ -3,6 +3,7 @@
 # Docs: https://mise.jdx.dev/configuration.html
 
 [tools]
+java = "zulu-17"
 node = "24"
 "npm:ccstatusline" = "latest"
 "npm:pnpm" = "latest"
