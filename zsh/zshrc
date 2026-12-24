@@ -53,10 +53,6 @@ plugins=(
   zsh-autosuggestions
 )
 
-if command -v jenv > /dev/null; then
-  plugins+=(jenv)
-fi
-
 if [[ $platform == 'Darwin' ]]; then
   plugins+=(osx brew)
 fi

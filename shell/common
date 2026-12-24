@@ -27,24 +27,12 @@ if [ -f /opt/homebrew/bin/brew ]; then
   export HOMEBREW_CASK_OPTS="--appdir=/Applications"
 fi
 
-# Java
-#export JAVA6_HOME=$(/usr/libexec/java_home -v 1.6)
-#export JAVA7_HOME=$(/usr/libexec/java_home -v 1.7)
-#export JAVA8_HOME=$(/usr/libexec/java_home -v 1.8)
-#export JAVA_HOME=$JAVA8_HOME
-
 
 ## PATHs
 ################################################################################
 
 if [ -d $HOME/.composer ]; then
   export PATH="$HOME/.composer/vendor/bin:$PATH"
-fi
-
-# Load jenv
-if command -v jenv >/dev/null 2>&1; then
-  export PATH="$HOME/.jenv/bin:$PATH"
-  eval "$(jenv init -)";
 fi
 
 # Load SSH agent
