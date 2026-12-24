@@ -13,14 +13,6 @@ fi
 # Homebrew options
 if [ -f /opt/homebrew/bin/brew ]; then
   # Homebrew path at the beginning
-  eval $(/opt/homebrew/bin/brew shellenv)
-
-  # Homebrew Cask
-  export HOMEBREW_CASK_OPTS="--appdir=/Applications"
-fi
-
-if [ -f /opt/homebrew/bin/brew ]; then
-  # Homebrew path at the beginning
   eval "$(/opt/homebrew/bin/brew shellenv)"
 
   # Homebrew Cask
